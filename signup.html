@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Us - Drop For Drop</title>
+  <link rel="stylesheet" href="modern-styles.css">
+</head>
+
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="site-title">Drop For Drop</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="content1.html">Problems Addressed</a></li>
+          <li><a href="content2.html">Get Involved</a></li>
+          <li><a href="aboutus.html">About / Contact</a></li>
+          <li><a href="signup.html" class="active">Sign Up</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="signup-hero">
+      <div class="hero-content">
+        <h1>Join Our Movement</h1>
+        <p>Be part of the solution. Create your account and start making a difference in the fight for clean water access.</p>
+      </div>
+    </section>
+
+    <div class="signup-wrapper">
+      <article class="signup-container">
+        <div class="form-header">
+          <h2>Create Your Account</h2>
+          <p class="form-subtitle">Fill in your information below</p>
+        </div>
+
+        <form id="signupForm" onsubmit="return validateForm()">
+          
+          <!-- PERSONAL INFORMATION SECTION -->
+          <div class="form-section-group">
+            <h3 class="section-title">Personal Information</h3>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" placeholder="John Doe" onfocus="this.style.borderColor='#2b9cff'" onblur="this.style.borderColor='#ddd'">
+                <span id="fullNameError" class="error-message"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="birthDate">Birthdate</label>
+                <input type="date" id="birthDate" name="birthDate" onfocus="this.style.borderColor='#2b9cff'" onblur="this.style.borderColor='#ddd'">
+                <span id="birthDateError" class="error-message"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" onfocus="this.style.borderColor='#2b9cff'" onblur="this.style.borderColor='#ddd'">
+                <span id="emailError" class="error-message"></span>
+              </div>
+
+              <div class="form-group">
+                <label>Gender</label>
+                <div class="radio-group-inline">
+                  <label class="radio-label">
+                    <input type="radio" name="sex" value="male" onchange="clearError('sexError')">
+                    <span>Male</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="sex" value="female" onchange="clearError('sexError')">
+                    <span>Female</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="sex" value="other" onchange="clearError('sexError')">
+                    <span>Other</span>
+                  </label>
+                </div>
+                <span id="sexError" class="error-message"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACCOUNT DETAILS SECTION -->
+          <div class="form-section-group">
+            <h3 class="section-title">Account Details</h3>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Choose a username" onfocus="this.style.borderColor='#2b9cff'" onblur="this.style.borderColor='#ddd'">
+                <small class="hint">8-20 characters, letters and numbers only</small>
+                <span id="usernameError" class="error-message"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a strong password" onfocus="this.style.borderColor='#2b9cff'" onblur="this.style.borderColor='#ddd'">
+                <small class="hint">Minimum 10 characters with uppercase, lowercase, and a number</small>
+                <span id="passwordError" class="error-message"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" onfocus="this.style.borderColor='#2b9cff'" onblur="this.style.borderColor='#ddd'">
+                <span id="confirmPasswordError" class="error-message"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOPIC QUESTIONS SECTION -->
+          <div class="form-section-group">
+            <h3 class="section-title">Tell Us More</h3>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="category">What's your favorite food?</label>
+                <select id="category" name="category" onchange="clearError('categoryError')">
+                  <option value="">-- Select an option --</option>
+                  <option value="pizza">Pizza</option>
+                  <option value="burger">Burger</option>
+                  <option value="sushi">Sushi</option>
+                </select>
+                <span id="categoryError" class="error-message"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="frequency">How often do you shower?</label>
+                <input type="text" id="frequency" name="frequency" placeholder="e.g., Daily, Every other day" onfocus="this.style.borderColor='#2b9cff'" onblur="this.style.borderColor='#ddd'">
+                <span id="frequencyError" class="error-message"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group full-width">
+                <label>What's your favorite hobby? (Select all that apply)</label>
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="topics" value="topic1" onchange="clearError('topicsError')">
+                    <span>Watching TV</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="topics" value="topic2" onchange="clearError('topicsError')">
+                    <span>Cooking</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="topics" value="topic3" onchange="clearError('topicsError')">
+                    <span>Reading</span>
+                  </label>
+                </div>
+                <span id="topicsError" class="error-message"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="successMessage" class="success-message"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Create Account</button>
+            <p class="login-link">Already have an account? <a href="index.html">Return to home</a></p>
+          </div>
+        </form>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <p>2025 Drop For Drop. All rights reserved.</p>
+      <div class="social-icons">
+        <span class="sprite facebook"></span>
+        <span class="sprite instagram"></span>
+        <span class="sprite twitter"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+  <footer>
+    <div class="container footer-content">
+      <p>© 2025 Drop For Drop. All rights reserved.</p>
+      <div class="social-icons">
+        <span class="sprite facebook"></span>
+        <span class="sprite instagram"></span>
+        <span class="sprite twitter"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

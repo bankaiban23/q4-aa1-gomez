@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Us - Drop For Drop</title>
+  <link rel="stylesheet" href="modern-styles.css">
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="home.html">
+        <span class="site-title">🌊 Drop For Drop</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="content1.html">Problems</a></li>
+          <li><a href="content2.html">Get Involved</a></li>
+          <li><a href="aboutus.html">About</a></li>
+          <li><a href="index.html" class="active signup-btn">Join Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="signup-hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Be Part of the Solution</h1>
+        <p>Join thousands of changemakers fighting for clean water access worldwide</p>
+        <a href="#form-section" class="cta-button">Get Started</a>
+      </div>
+    </section>
+
+    <div class="signup-wrapper">
+      <div class="form-intro">
+        <h2>Why Join Our Community?</h2>
+        <div class="benefit-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon">💧</div>
+            <h3>Real Impact</h3>
+            <p>Support initiatives that bring clean water to communities in need</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">🌍</div>
+            <h3>Global Community</h3>
+            <p>Connect with advocates from around the world working for change</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">📊</div>
+            <h3>Track Impact</h3>
+            <p>See the real-world progress and impact of your contributions</p>
+          </div>
+        </div>
+      </div>
+
+      <article class="signup-container" id="form-section">
+        <div class="form-header">
+          <h2>Create Your Account</h2>
+          <p class="form-subtitle">Join our movement in just a few steps</p>
+        </div>
+
+        <form id="signupForm" onsubmit="return validateForm()">
+          
+          <!-- PERSONAL INFORMATION SECTION -->
+          <div class="form-section-group">
+            <h3 class="section-title">Personal Information</h3>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" placeholder="John Doe" onfocus="this.style.borderColor='#0077cc'" onblur="this.style.borderColor='#ecf0f1'">
+                <span id="fullNameError" class="error-message"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="birthDate">Birthdate</label>
+                <input type="date" id="birthDate" name="birthDate" onfocus="this.style.borderColor='#0077cc'" onblur="this.style.borderColor='#ecf0f1'">
+                <span id="birthDateError" class="error-message"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" onfocus="this.style.borderColor='#0077cc'" onblur="this.style.borderColor='#ecf0f1'">
+                <span id="emailError" class="error-message"></span>
+              </div>
+
+              <div class="form-group">
+                <label>Gender</label>
+                <div class="radio-group">
+                  <label class="radio-label">
+                    <input type="radio" name="sex" value="male" onchange="clearError('sexError')">
+                    <span>Male</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="sex" value="female" onchange="clearError('sexError')">
+                    <span>Female</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="sex" value="other" onchange="clearError('sexError')">
+                    <span>Other</span>
+                  </label>
+                </div>
+                <span id="sexError" class="error-message"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACCOUNT DETAILS SECTION -->
+          <div class="form-section-group">
+            <h3 class="section-title">Account Details</h3>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="your_username" onfocus="this.style.borderColor='#0077cc'" onblur="this.style.borderColor='#ecf0f1'">
+                <small class="hint">8-20 characters, letters and numbers only</small>
+                <span id="usernameError" class="error-message"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a strong password" onfocus="this.style.borderColor='#0077cc'" onblur="this.style.borderColor='#ecf0f1'">
+                <small class="hint">Minimum 10 characters with uppercase, lowercase, and a number</small>
+                <span id="passwordError" class="error-message"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" onfocus="this.style.borderColor='#0077cc'" onblur="this.style.borderColor='#ecf0f1'">
+                <span id="confirmPasswordError" class="error-message"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOPIC QUESTIONS SECTION -->
+          <div class="form-section-group">
+            <h3 class="section-title">Tell Us More</h3>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="category">What's your favorite food?</label>
+                <select id="category" name="category" onchange="clearError('categoryError')">
+                  <option value="">-- Select an option --</option>
+                  <option value="pizza">Pizza</option>
+                  <option value="burger">Burger</option>
+                  <option value="sushi">Sushi</option>
+                  <option value="pasta">Pasta</option>
+                  <option value="tacos">Tacos</option>
+                </select>
+                <span id="categoryError" class="error-message"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="frequency">How often do you shower?</label>
+                <input type="text" id="frequency" name="frequency" placeholder="e.g., Daily" onfocus="this.style.borderColor='#0077cc'" onblur="this.style.borderColor='#ecf0f1'">
+                <span id="frequencyError" class="error-message"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group full-width">
+                <label>What's your favorite hobby? (Select all that apply)</label>
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="topics" value="topic1" onchange="clearError('topicsError')">
+                    <span>Watching TV</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="topics" value="topic2" onchange="clearError('topicsError')">
+                    <span>Cooking</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="topics" value="topic3" onchange="clearError('topicsError')">
+                    <span>Reading</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="topics" value="topic4" onchange="clearError('topicsError')">
+                    <span>Sports</span>
+                  </label>
+                </div>
+                <span id="topicsError" class="error-message"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="successMessage" class="success-message"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">Create My Account</button>
+            <p class="form-footer">Already know us? <a href="home.html">Explore our mission</a></p>
+          </div>
+        </form>
+      </article>
+    </div>
+
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+
+
+
+
+
+
+
+
+
+      <div class="footer-section">
+        <h4>Drop For Drop</h4>
+        <p>Fighting for clean water access and SDG 6 worldwide</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="content1.html">Problems Addressed</a></li>
+          <li><a href="content2.html">Get Involved</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-section social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <span class="sprite facebook"></span>
+          <span class="sprite instagram"></span>
+          <span class="sprite twitter"></span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Drop For Drop. All rights reserved. | <a href="#">Privacy</a> | <a href="#">Terms</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
